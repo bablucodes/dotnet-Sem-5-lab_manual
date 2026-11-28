@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Inventory Management</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a asp-controller="Inventory" asp-action="Index">Inventory Management</a>
+            <span>ADO.NET &amp; CRUD Operations</span>
+        </div>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>&copy; @DateTime.Now.Year Inventory Management - Bablu Kumar | 92400103254</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

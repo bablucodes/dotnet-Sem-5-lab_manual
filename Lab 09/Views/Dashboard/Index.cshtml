@@ -1,0 +1,95 @@
+@model PlacementDashboard.Models.PlacementDashboardViewModel
+
+@{
+    ViewData["Title"] = "Placement Dashboard";
+}
+
+<section class="dashboard">
+    <div class="heading-row">
+        <div>
+            <h2>Student Placement Dashboard</h2>
+            <p>Monitor student placement statistics, companies, and placement records.</p>
+        </div>
+        <a class="button report-button" asp-action="Report" asp-route-company="@Model.SelectedCompany">Print / Report</a>
+    </div>
+
+    <div class="stat-grid">
+        <article class="stat-card stat-blue">
+            <span>Total Students</span>
+            <strong>@Model.TotalStudents</strong>
+        </article>
+        <article class="stat-card stat-green">
+            <span>Placed Students</span>
+            <strong>@Model.PlacedStudents</strong>
+        </article>
+        <article class="stat-card stat-red">
+            <span>Not Placed</span>
+            <strong>@Model.UnplacedStudents</strong>
+        </article>
+        <article class="stat-card stat-purple">
+            <span>Placement Percentage</span>
+            <strong>@Model.PlacementPercentage.ToString("0.00")%</strong>
+        </article>
+    </div>
+
+    <section class="filter-panel">
+        <h3>Filter Placement Records</h3>
+        <form method="get" asp-action="Index">
+            <label for="company">Select Company or Placement Status</label>
+            <select id="company" name="company">
+                <option value="">All Companies</option>
+                <option value="__NOT_PLACED__" selected="@(Model.SelectedCompany == "__NOT_PLACED__")">Not Placed</option>
+                @foreach (var company in Model.Companies)
+                {
+                    <option value="@company" selected="@(Model.SelectedCompany == company)">@company</option>
+                }
+            </select>
+            <button type="submit" class="button">Apply Filter</button>
+            <a asp-action="Index" class="button button-secondary">Show All Students</a>
+        </form>
+    </section>
+
+    <h3 class="section-title">Student Placement Records</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Branch</th>
+                    <th>CGPA</th>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Package (LPA)</th>
+                    <th>Placement Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model.Students.Count == 0)
+            {
+                <tr><td colspan="8" class="empty-state">No student records found.</td></tr>
+            }
+            else
+            {
+                @foreach (var student in Model.Students)
+                {
+                    <tr>
+                        <td>@student.StudentId</td>
+                        <td>@student.StudentName</td>
+                        <td>@student.Branch</td>
+                        <td>@student.CGPA.ToString("0.00")</td>
+                        <td>@(student.CompanyName ?? "-")</td>
+                        <td>@(student.JobRole ?? "-")</td>
+                        <td>@(student.PackageLPA?.ToString("0.00") ?? "-")</td>
+                        <td>
+                            <span class="status @(student.PlacementStatus == "Placed" ? "status-placed" : "status-unplaced")">
+                                @student.PlacementStatus
+                            </span>
+                        </td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

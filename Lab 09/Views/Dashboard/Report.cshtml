@@ -1,0 +1,48 @@
+@model PlacementDashboard.Models.PlacementDashboardViewModel
+
+@{
+    ViewData["Title"] = "Placement Report";
+}
+
+<section class="report-page">
+    <div class="report-header">
+        <h2>Placement Report</h2>
+        <p>Bablu Kumar | 92400103254 | 5EC-4 | Batch A</p>
+    </div>
+
+    <div class="report-summary">
+        <span><strong>Total:</strong> @Model.TotalStudents</span>
+        <span><strong>Placed:</strong> @Model.PlacedStudents</span>
+        <span><strong>Not placed:</strong> @Model.UnplacedStudents</span>
+        <span><strong>Percentage:</strong> @Model.PlacementPercentage.ToString("0.00")%</span>
+    </div>
+
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Branch</th><th>CGPA</th>
+                <th>Company</th><th>Role</th><th>Package</th><th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var student in Model.Students)
+        {
+            <tr>
+                <td>@student.StudentId</td>
+                <td>@student.StudentName</td>
+                <td>@student.Branch</td>
+                <td>@student.CGPA.ToString("0.00")</td>
+                <td>@(student.CompanyName ?? "-")</td>
+                <td>@(student.JobRole ?? "-")</td>
+                <td>@(student.PackageLPA?.ToString("0.00") ?? "-")</td>
+                <td>@student.PlacementStatus</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <div class="report-actions">
+        <button type="button" class="button" onclick="window.print()">Print Report</button>
+        <a asp-action="Index" asp-route-company="@Model.SelectedCompany" class="button button-secondary">Back to Dashboard</a>
+    </div>
+</section>

@@ -1,0 +1,51 @@
+@model Lab_11.Models.ServiceRequest
+@{
+    ViewData["Title"] = "Create Request";
+}
+
+<h2>Create Campus Service Request</h2>
+
+<form asp-action="Create" method="post" class="col-lg-7">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="StudentName" class="form-label"></label>
+        <input asp-for="StudentName" class="form-control" value="Bablu Kumar" />
+        <span asp-validation-for="StudentName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Department" class="form-label"></label>
+        <input asp-for="Department" class="form-control" value="Computer Engineering" />
+        <span asp-validation-for="Department" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ServiceType" class="form-label"></label>
+        <select asp-for="ServiceType" class="form-select">
+            <option>IT Support</option>
+            <option>Library</option>
+            <option>Maintenance</option>
+            <option>Transport</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Priority" class="form-label"></label>
+        <select asp-for="Priority" class="form-select">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Request</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

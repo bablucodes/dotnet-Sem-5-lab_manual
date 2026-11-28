@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="welcome-card">
+    <h2>Welcome to the Feedback Management Module</h2>
+    <p>Submit and validate student feedback using ASP.NET Core MVC.</p>
+    <div class="student-details">
+        <p><strong>Name:</strong> Bablu Kumar</p>
+        <p><strong>Enrollment No:</strong> 92400103254</p>
+        <p><strong>Class:</strong> 5EC-4</p>
+        <p><strong>Batch:</strong> A</p>
+    </div>
+    <a class="submit-btn" asp-controller="Feedback" asp-action="Create">Submit Feedback</a>
+</section>

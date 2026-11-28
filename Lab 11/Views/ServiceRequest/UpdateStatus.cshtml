@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Update Request Status";
+}
+
+<h2>Update Request Status</h2>
+<form asp-action="UpdateStatus" method="post" class="col-lg-5">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@ViewBag.RequestId" />
+    <div class="mb-3">
+        <label class="form-label" for="status">Status</label>
+        <select id="status" name="status" class="form-select">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Rejected</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Status</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>

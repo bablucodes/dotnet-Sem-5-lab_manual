@@ -1,0 +1,17 @@
+@model practical_08.Models.InventoryItem
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<section class="form-card">
+    <h2>Add Product</h2>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <partial name="_InventoryItemForm" model="Model" />
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Save Product</button>
+            <a class="button button-secondary" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>

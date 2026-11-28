@@ -1,0 +1,35 @@
+﻿
+@model Product_Catalog.Models.Product
+
+@{
+    ViewBag.Title = "Product Details";
+}
+
+<h2>Product Details</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Product Name</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Category</th>
+        <td>@Model.Category</td>
+    </tr>
+    <tr>
+        <th>Price</th>
+        <td>₹@Model.Price</td>
+    </tr>
+    <tr>
+        <th>Qty</th>
+        <td>@Model.Qty</td>
+    </tr>
+    <tr>
+        <th>Details</th>
+        <td>@Model.Details</td>
+    </tr>
+</table>
+
+<br />
+
+@Html.ActionLink("Back to Product Catalog", "Index")
