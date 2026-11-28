@@ -4,7 +4,7 @@ ASP.NET Core and C# laboratory projects for the Semester 5 .NET Technologies cou
 
 **Student:** Bablu Kumar  
 **Enrollment:** 92400103254  
-**Class:** 5EC-4  
+**Class:** 5EC-1  
 **Batch:** A
 
 ## Laboratory Projects
